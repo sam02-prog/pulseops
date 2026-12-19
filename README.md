@@ -61,8 +61,9 @@ pulseops-lite/
 │   │   ├── routes/        # monitorRoutes.js, incidentRoutes.js, authRoutes.js
 │   │   ├── services/      # healthChecker.js (pinging + deduplication logic)
 │   │   ├── middleware/    # errorHandler.js, validate.js, rateLimiter.js, auth.js
-│   │   └── utils/         # urlGuard.js (SSRF protection)
-│   ├── server.js          # Express app bootstrap + graceful shutdown
+│   │   ├── utils/         # urlGuard.js (SSRF protection)
+│   │   ├── app.js         # Express app, routes, CORS, security middleware
+│   │   └── server.js      # App bootstrap + graceful shutdown
 │   ├── .env.example       # Safe template (no real credentials)
 │   └── package.json
 ├── frontend/
@@ -149,7 +150,7 @@ All routes except `GET /api/health` and `/api/auth/*` need `Authorization: Beare
 | POST | `/api/auth/signup` | Create an account. Returns a token. |
 | POST | `/api/auth/login` | Login. Returns a token. |
 | GET | `/api/auth/me` | Current user. |
-| GET | `/api/monitors` | List the user's monitors plus summary counts (`total`, `up`, `down`, `slow`, `unknown`, `avgLatencyMs`). |
+| GET | `/api/monitors` | List the user's monitors plus summary counts (`total`, `up`, `down`, `slow`, `unknown`, `paused`, `activeIncidents`, `avgLatencyMs`). |
 | POST | `/api/monitors` | Create a monitor after URL validation and SSRF check. Returns 201. Starts a first check in the background. |
 | PATCH | `/api/monitors/:id` | Update config or toggle `isPaused`. |
 | DELETE | `/api/monitors/:id` | Delete the monitor and cascade-delete its health logs and incidents. |
