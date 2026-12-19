@@ -197,7 +197,7 @@ Requirements: Node.js 18+, npm, and MongoDB (local or MongoDB Atlas).
 ```bash
 cd backend
 npm install
-cp .env.example .env   # then edit values (MONGO_URI, JWT_SECRET)
+cp .env.example .env   # then edit values (MONGODB_URI, JWT_SECRET)
 npm run dev            # http://127.0.0.1:5000
 ```
 
