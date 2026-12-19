@@ -8,7 +8,7 @@ PulseOps Lite monitors HTTP/API endpoints, records response latency over time, o
 
 ## 1. Project Overview
 
-Small teams run many APIs and web services. Without simple monitoring, they learn about downtime only after users complain.
+Small teams run many APIs and web services. Without simple monitoring, they learn about downtime only after users complain. Big monitoring tools cost money and take time to set up. PulseOps Lite gives a small team one simple place to see if an API is up, how slow it is, and what broke.
 
 PulseOps Lite solves this with a small, security-first tool:
 
@@ -193,16 +193,25 @@ curl -X POST http://127.0.0.1:5000/api/monitors \
 
 Requirements: Node.js 18+, npm, and MongoDB (local or MongoDB Atlas).
 
-### Backend
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/sam02-prog/pulseops.git
+cd pulseops
+```
+
+### 2. Backend
 
 ```bash
 cd backend
 npm install
 cp .env.example .env   # then edit values (MONGODB_URI, JWT_SECRET)
-npm run dev            # http://127.0.0.1:5000
+npm start              # http://127.0.0.1:5000
 ```
 
-### Frontend
+Run the backend in its own terminal. Open `http://127.0.0.1:5000/api/health` and check that it shows `"db":"connected"`.
+
+### 3. Frontend
 
 ```bash
 cd frontend
@@ -211,7 +220,11 @@ cp .env.example .env   # VITE_API_BASE_URL=/api
 npm run dev            # http://127.0.0.1:5173
 ```
 
+Run the frontend in a second terminal. Open `http://127.0.0.1:5173` in your browser.
+
 The Vite dev server proxies `/api` to `http://127.0.0.1:5000`.
+
+> `.env` is not in the repo. Each person uses their own database and `JWT_SECRET`.
 
 ### Quick test flow
 
