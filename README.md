@@ -265,14 +265,11 @@ The Vite dev server proxies `/api` to `http://127.0.0.1:5000`.
 
 ## Screenshots
 
-
-## Screenshots
-
 ### Dashboard
 ![Dashboard](docs/screenshots/dashboard.png)
 
 ### Latency chart
-![Latency chart](docs/screenshots/latency_chart.png)(docs/screenshots/latency_chart(1).png)
+![Latency chart](docs/screenshots/latency_chart.png)
 
 ### Incidents
 ![Incidents](docs/screenshots/incidents.png)
